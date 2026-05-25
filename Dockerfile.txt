@@ -1,0 +1,20 @@
+# 1. Usar una versión oficial y estable de Node.js
+FROM node:18
+
+# 2. Crear una carpeta dentro de la caja para tu app
+WORKDIR /usr/src/app
+
+# 3. Copiar los archivos de configuración
+COPY package*.json ./
+
+# 4. Instalar las librerías (Express, SQLite3) dentro de la caja
+RUN npm install
+
+# 5. Copiar todo el resto de tu código (HTML, JS, Server)
+COPY . .
+
+# 6. Exponer el puerto donde corre tu app
+EXPOSE 3000
+
+# 7. Comando para prender el servidor cuando la caja se abra
+CMD ["node", "server.js"]
